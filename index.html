@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR" prefix="og: http://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Barbearia Elite - Cortes Masculinos e Barba em [INSIRA SUA CIDADE]</title>
+    <meta name="description" content="A melhor barbearia de [INSIRA SUA CIDADE]. Cortes modernos, degradê, barboterapia e ambiente exclusivo. Agende seu horário na Barbearia Elite.">
+    <meta name="keywords" content="barbearia, corte masculino, barba, degradê, bigode, barboterapia, [INSIRA SUA CIDADE], barbeiro">
+    <meta name="author" content="Barbearia Elite">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://[SEU-SITE-AQUI].com.br">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Barbearia Elite - Estilo & Tradição">
+    <meta property="og:description" content="Agende seu horário e renove seu visual com os melhores profissionais da região.">
+    <meta property="og:url" content="https://[SEU-SITE-AQUI].com.br">
+    <meta property="og:image" content="https://[SEU-SITE-AQUI].com.br/imagem-de-capa.jpg">
+    <meta property="og:locale" content="pt_BR">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BarberShop",
+      "name": "Barbearia Elite",
+      "image": "https://[SEU-SITE-AQUI].com.br/logo.jpg",
+      "@id": "https://[SEU-SITE-AQUI].com.br",
+      "url": "https://[SEU-SITE-AQUI].com.br",
+      "telephone": "+5511999999999",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Exemplo, 123",
+        "addressLocality": "[INSIRA SUA CIDADE]",
+        "addressRegion": "SP",
+        "postalCode": "00000-000",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00" }
+      ]
+    }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA E VARIÁVEIS --- */
+        :root {
+            --cream: #FCF9F2;
+            --deep-brown: #563A22;
+            --sand: #F1D7B4;
+            --orange: #F18836;
+            --gold-gradient: linear-gradient(135deg, #D4AF37, #F1C40F);
+            --bg-overlay: rgba(0, 0, 0, 0.75);
+            --bg-card: rgba(20, 15, 10, 0.65);
+            --text-main: var(--cream);
+            --text-secondary: var(--sand);
+            --border-glass: rgba(241, 215, 180, 0.15);
+            --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+            --btn-bg: rgba(255, 255, 255, 0.05);
+            --icon-bg: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(0, 0, 0, 0.4);
+            --star-color: #f1c40f;
+        }
+
+        body.light-theme {
+            --bg-overlay: rgba(255, 255, 255, 0.3);
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --text-main: var(--deep-brown);
+            --text-secondary: #563A22;
+            --border-glass: rgba(86, 58, 34, 0.1);
+            --btn-bg: rgba(86, 58, 34, 0.05);
+            --icon-bg: rgba(86, 58, 34, 0.1);
+            --input-bg: rgba(255, 255, 255, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; transition: all 0.3s ease; }
+        a { text-decoration: none !important; color: inherit; }
+
+        body {
+            background-image: url('barbea.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-main); padding: 20px 0; overflow-x: hidden; position: relative;
+        }
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-overlay); z-index: -1; position: fixed;
+        }
+
+        .glass-card {
+            width: 100%; max-width: 420px; position: relative;
+            background: var(--bg-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass); box-shadow: var(--shadow-glass);
+            border-radius: 35px; padding: 40px 20px; text-align: center;
+            overflow: hidden; z-index: 1;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 25px; right: 25px;
+            background: var(--btn-bg); border: 1px solid var(--border-glass);
+            color: var(--orange); width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+        }
+
+        .profile-img {
+            width: 140px; height: 140px; border-radius: 50%; object-fit: contain;
+            background: #111; border: 3px solid var(--orange); padding: 5px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 15px;
+        }
+        h1 { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        h2 { font-size: 0.85rem; font-weight: 600; color: var(--orange); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
+        .bio-text { font-size: 0.85rem; color: var(--text-secondary); max-width: 90%; margin: 0 auto 30px auto; font-weight: 500; }
+
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px; }
+        .btn-action {
+            background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 18px; padding: 16px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .btn-action i { font-size: 1.4rem; color: var(--orange); }
+        .btn-action:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-3px); }
+        .btn-action:hover i, .btn-action:hover span { color: #fff; }
+
+        .hours-section {
+            background: rgba(0,0,0,0.2); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 20px; margin-bottom: 40px;
+        }
+        .hours-title { font-size: 0.9rem; font-weight: 700; color: var(--orange); text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .hours-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-glass); padding: 8px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .hours-row:last-child { border-bottom: none; }
+        .status-open { color: #27ae60; font-weight: 700; font-size: 0.7rem; background: rgba(39, 174, 96, 0.1); padding: 2px 6px; border-radius: 4px; }
+        .status-closed { color: #e74c3c; font-weight: 700; font-size: 0.7rem; }
+
+        /* --- SERVIÇOS (SCROLL MANUAL AGORA) --- */
+        .section-header { text-align: left; margin-bottom: 15px; padding-left: 10px; border-left: 4px solid var(--orange); }
+        .section-header h3 { font-size: 1.1rem; font-weight: 700; }
+        
+        .carousel-wrapper { 
+            overflow: hidden; 
+            margin-bottom: 40px;
+            /* Máscara suave nas laterais para indicar scroll */
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); 
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); 
+        }
+        
+        /* Modificado para Scroll Manual */
+        .carousel-track { 
+            display: flex; 
+            gap: 15px; 
+            overflow-x: auto; 
+            padding-bottom: 15px; /* Espaço para não cortar a sombra */
+            scroll-snap-type: x mandatory; 
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-left: 10px; 
+            padding-right: 10px;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+
+        .service-card { 
+            min-width: 200px; /* Garante tamanho fixo no scroll */
+            width: 200px;
+            height: 280px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            position: relative; 
+            border: 1px solid var(--border-glass); 
+            scroll-snap-align: center; /* Centraliza ao soltar */
+            flex-shrink: 0; /* Não deixa encolher */
+        }
+        .service-card img { width: 100%; height: 100%; object-fit: cover; }
+        .service-info { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, #000, transparent); padding: 15px; text-align: left; }
+        .service-info h4 { color: #fff; font-size: 1rem; margin-bottom: 3px; }
+        .service-info span { color: var(--orange); font-size: 0.8rem; font-weight: 700; }
+
+        /* --- ESTILOS DO FAQ (NOVO) --- */
+        .faq-container { margin-bottom: 40px; text-align: left; }
+        .faq-item {
+            background: var(--btn-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .faq-item[open] { border-color: var(--orange); background: rgba(0,0,0,0.3); }
+        .faq-item summary {
+            padding: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            list-style: none;
+            position: relative;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.2rem;
+            color: var(--orange);
+            font-weight: 900;
+            transition: transform 0.3s;
+        }
+        .faq-item[open] summary::after { content: '-'; transform: rotate(180deg); }
+        .faq-item p {
+            padding: 0 15px 15px 15px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-top: -5px;
+        }
+
+        /* --- OUTROS --- */
+        .carousel-track-feedback { display: flex; gap: 15px; width: max-content; animation: scrollInfinite 30s linear infinite; }
+        .feedback-card {
+            width: 250px; background: var(--input-bg); border: 1px solid var(--border-glass); border-radius: 20px; padding: 20px; text-align: left; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center;
+        }
+        .stars { color: var(--star-color); font-size: 0.8rem; margin-bottom: 10px; }
+        .feedback-text { font-size: 0.85rem; font-style: italic; color: var(--text-main); margin-bottom: 10px; line-height: 1.4; }
+        .feedback-author { font-size: 0.75rem; font-weight: 700; color: var(--orange); text-transform: uppercase; }
+
+        @keyframes scrollInfinite { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .team-scroll-container {
+            display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; 
+            scroll-snap-type: x mandatory; scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-left: 5px; padding-right: 5px;
+        }
+        .team-scroll-container::-webkit-scrollbar { display: none; }
+        .team-card {
+            min-width: 160px; background: var(--btn-bg); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 20px 10px; text-align: center; scroll-snap-align: center; position: relative;
+        }
+        .team-avatar { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px; border: 2px solid var(--orange); object-fit: cover; }
+        .team-name { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+        .team-role { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 12px; }
+        .team-social { display: flex; justify-content: center; gap: 10px; }
+        .team-social a {
+            width: 35px; height: 35px; border-radius: 50%; background: var(--icon-bg); color: var(--text-main);
+            display: flex; align-items: center; justify-content: center; font-size: 1rem; border: 1px solid var(--border-glass);
+        }
+        .team-social a:hover {
+            background: var(--gold-gradient); color: #000; transform: translateY(-3px) scale(1.1); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); border-color: transparent;
+        }
+
+        .schedule-form {
+            background: var(--input-bg); border: 1px solid var(--border-glass); border-radius: 25px; padding: 25px 20px; margin-bottom: 40px; text-align: left;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 5px; font-weight: 600; margin-left: 5px; }
+        .form-input, .form-select {
+            width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border-glass);
+            background: var(--btn-bg); color: var(--text-main); font-size: 0.9rem; outline: none; appearance: none;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(241, 136, 54, 0.2); }
+        .btn-schedule {
+            width: 100%; background: var(--gold-gradient); color: #d35400; font-weight: 800; padding: 15px; border: none; border-radius: 50px;
+            text-transform: uppercase; font-size: 0.9rem; cursor: pointer; margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(241, 136, 54, 0.3); display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-schedule:hover { transform: scale(1.02); color: #fff; }
+
+        .cta-container { margin-top: 10px; margin-bottom: 20px; padding: 0 10px; }
+        .cta-box-final {
+            background: var(--gold-gradient); border-radius: 25px; padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(241, 136, 54, 0.3); cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration: none; display: block;
+        }
+        .cta-box-final:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 15px 40px rgba(241, 136, 54, 0.5); }
+        .cta-title { color: #fff; margin: 0; font-size: 1.2rem; font-weight: 800; text-transform: uppercase; }
+        .cta-sub { color: #eee; font-size: 0.8rem; margin: 5px 0 15px 0; }
+        .cta-btn-inner {
+            background: #fff; color: #d35400; padding: 12px 30px; border-radius: 50px; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; display: inline-block;
+        }
+
+        .footer { border-top: 1px solid var(--border-glass); padding-top: 30px; margin-top: 20px; font-size: 0.7rem; color: var(--text-secondary); }
+        .footer-icons { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+        .footer-icons a {
+            width: 50px; height: 50px; border-radius: 50%; background: var(--btn-bg); color: var(--text-main);
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 1px solid var(--border-glass); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .footer-icons a:hover { background: var(--gold-gradient); color: #000; transform: translateY(-5px) scale(1.1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+    </style>
+</head>
+<body>
+
+    <main class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema"><i class="fas fa-sun"></i></button>
+
+        <header class="profile-section">
+            <img src="./logo.jpg" alt="Logo Barbearia Elite" class="profile-img">
+            <h1>Barbearia Elite</h1>
+            <h2>Since 2018</h2>
+            <p class="bio-text">A tradição da navalha com a modernidade que você exige.</p>
+        </header>
+
+        <nav class="action-grid">
+            <a href="#" class="btn-action" title="Agendar horário"><i class="fab fa-whatsapp"></i> <span>Agendar</span></a>
+            <a href="#" class="btn-action" title="Ver localização"><i class="fas fa-location-arrow"></i> <span>Chegar</span></a>
+        </nav>
+
+        <section class="hours-section">
+            <div class="hours-title"><i class="far fa-clock"></i> Horário de Atendimento</div>
+            <div class="hours-row">
+                <span>Segunda - Sexta</span>
+                <span>09:00 - 20:00 <span class="status-open">ABERTO</span></span>
+            </div>
+            <div class="hours-row">
+                <span>Sábado</span>
+                <span>09:00 - 18:00</span>
+            </div>
+            <div class="hours-row">
+                <span>Domingo</span>
+                <span class="status-closed">FECHADO</span>
+            </div>
+        </section>
+
+        <section class="services-section">
+            <div class="section-header"><h3>Nossos Serviços</h3></div>
+            <div class="carousel-wrapper">
+                <div class="carousel-track">
+                    <div class="service-card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop" alt="Corte de cabelo"><div class="service-info"><h4>Corte Premium</h4><span>R$ 60,00</span></div></div>
+                    <div class="service-card"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop" alt="Barba"><div class="service-info"><h4>Barba Terapia</h4><span>R$ 45,00</span></div></div>
+                    <div class="service-card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=2070&auto=format&fit=crop" alt="Combo"><div class="service-info"><h4>Combo Elite</h4><span>R$ 90,00</span></div></div>
+                    <div class="service-card"><img src="https://images.unsplash.com/photo-1503951914875-befbb647e8bc?q=80&w=2070&auto=format&fit=crop" alt="Pezinho"><div class="service-info"><h4>Acabamento</h4><span>R$ 20,00</span></div></div>
+                    <div class="service-card"><img src="https://images.unsplash.com/photo-1599351431202-6e0c06e7688a?q=80&w=2070&auto=format&fit=crop" alt="Sobrancelha"><div class="service-info"><h4>Sobrancelha</h4><span>R$ 15,00</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="section-header"><h3>Os Mestres</h3></div>
+            <div class="team-scroll-container">
+                <div class="team-card"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos" class="team-avatar"><div class="team-name">Carlos S.</div><div class="team-role">Master</div><div class="team-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+                <div class="team-card"><img src="https://randomuser.me/api/portraits/men/44.jpg" alt="André" class="team-avatar"><div class="team-name">André L.</div><div class="team-role">Barber</div><div class="team-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+                <div class="team-card"><img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Marcos" class="team-avatar"><div class="team-name">Marcos</div><div class="team-role">Junior</div><div class="team-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+            </div>
+        </section>
+
+        <section class="faq-section" style="margin-top: 40px;">
+            <div class="section-header"><h3>Dúvidas Frequentes</h3></div>
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>É necessário agendar horário?</summary>
+                    <p>Recomendamos o agendamento para garantir seu atendimento sem espera, mas também atendemos por ordem de chegada se houver disponibilidade.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Quais as formas de pagamento?</summary>
+                    <p>Aceitamos cartões de crédito, débito, PIX e dinheiro em espécie.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Tem estacionamento no local?</summary>
+                    <p>Sim! Possuímos vagas conveniadas em frente à barbearia para seu maior conforto.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="booking-section">
+            <div class="section-header"><h3>Agendamento Online</h3></div>
+            <div class="schedule-form">
+                <div class="form-group"><label class="form-label" for="clientName">Seu Nome</label><input type="text" id="clientName" class="form-input" placeholder="Ex: João da Silva"></div>
+                <div class="form-group"><label class="form-label" for="serviceSelect">Serviço Desejado</label><select id="serviceSelect" class="form-select"><option value="" disabled selected>Selecione...</option><option value="Corte Premium">Corte Premium (R$ 60)</option><option value="Barba Terapia">Barba Terapia (R$ 45)</option><option value="Combo Elite">Combo Elite (R$ 90)</option></select></div>
+                <div class="form-group"><label class="form-label" for="barberSelect">Barbeiro Preferido</label><select id="barberSelect" class="form-select"><option value="Qualquer Profissional">Qualquer Profissional</option><option value="Carlos S. (Master)">Carlos S. (Master)</option><option value="André L.">André L.</option></select></div>
+                <button onclick="agendarWhatsApp()" class="btn-schedule"><i class="fab fa-whatsapp"></i> Confirmar Agendamento</button>
+            </div>
+        </section>
+
+        <section class="reviews-section">
+            <div class="section-header"><h3>O que dizem</h3></div>
+            <div class="carousel-wrapper">
+                <div class="carousel-track-feedback">
+                    <div class="feedback-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="feedback-text">"Ambiente sensacional e o corte ficou perfeito. Recomendo demais!"</p>
+                        <span class="feedback-author">- Ricardo Oliveira</span>
+                    </div>
+                    <div class="feedback-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="feedback-text">"A barboterapia é outro nível. Relaxante e com toalha quente."</p>
+                        <span class="feedback-author">- Felipe Costa</span>
+                    </div>
+                    <div class="feedback-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="feedback-text">"Melhor barbearia da região. Profissionais muito qualificados."</p>
+                        <span class="feedback-author">- Lucas M.</span>
+                    </div>
+                     <div class="feedback-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="feedback-text">"Ambiente sensacional e o corte ficou perfeito. Recomendo demais!"</p>
+                        <span class="feedback-author">- Ricardo Oliveira</span>
+                    </div>
+                    <div class="feedback-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="feedback-text">"A barboterapia é outro nível. Relaxante e com toalha quente."</p>
+                        <span class="feedback-author">- Felipe Costa</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-container">
+            <a href="#clientName" class="cta-box-final" title="Reservar horário">
+                <h2 class="cta-title">Visual Novo?</h2>
+                <p class="cta-sub">Garanta seu horário exclusivo agora.</p>
+                <div class="cta-btn-inner">Reservar Agora</div>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-icons">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p>© 2026 Barbearia Elite. Todos os direitos reservados.</p>
+            <p style="margin-top:5px; opacity:0.5; font-size:0.6rem;">By Coutinho Tech</p>
+        </footer>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle i');
+            body.classList.toggle('light-theme');
+            if(body.classList.contains('light-theme')){
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if(localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-theme');
+            document.querySelector('.theme-toggle i').classList.replace('fa-sun', 'fa-moon');
+        }
+
+        function agendarWhatsApp() {
+            const nome = document.getElementById('clientName').value;
+            const servico = document.getElementById('serviceSelect').value;
+            const barbeiro = document.getElementById('barberSelect').value;
+            
+            if(!nome || !servico) {
+                alert("Por favor, preencha o seu nome e escolha um serviço.");
+                return;
+            }
+
+            const mensagem = `Olá! Gostaria de agendar um horário.%0A%0A*Cliente:* ${nome}%0A*Serviço:* ${servico}%0A*Profissional:* ${barbeiro}%0A%0AGostaria de verificar a disponibilidade de data e hora.`;
+            const telefone = "5511999999999"; 
+
+            window.open(`https://wa.me/${telefone}?text=${mensagem}`, '_blank');
+        }
+    </script>
+</body>
+</html>
